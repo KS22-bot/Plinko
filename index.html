@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lavender Plinko</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="score-panel" aria-label="Game status">
+        <div>
+          <p class="eyebrow">Lavender Plinko</p>
+          <h1>Drop, bounce, win.</h1>
+        </div>
+        <div class="stats-grid">
+          <div class="stat">
+            <span>Balance</span>
+            <strong id="balance">$1,000</strong>
+          </div>
+          <div class="stat">
+            <span>Last win</span>
+            <strong id="lastWin">$0</strong>
+          </div>
+          <div class="stat">
+            <span>Streak</span>
+            <strong id="streak">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="board-wrap" aria-label="Plinko board">
+        <canvas id="plinkoCanvas" width="840" height="960"></canvas>
+      </section>
+
+      <section class="control-panel" aria-label="Game controls">
+        <div class="control-row">
+          <label for="bet">Bet</label>
+          <div class="input-cluster">
+            <button id="halveBet" type="button" title="Halve bet">1/2</button>
+            <input id="bet" type="number" min="5" max="500" step="5" value="25" />
+            <button id="doubleBet" type="button" title="Double bet">2x</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="risk">Risk</label>
+          <div class="segmented" id="risk" role="group" aria-label="Risk level">
+            <button type="button" class="active" data-risk="low">Low</button>
+            <button type="button" data-risk="medium">Med</button>
+            <button type="button" data-risk="high">High</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="dropBall" type="button" class="primary">Drop Ball</button>
+          <button id="autoDrop" type="button">Auto</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,254 @@
+:root {
+  --lavender-50: #fbf8ff;
+  --lavender-100: #efe6ff;
+  --lavender-200: #d9c4ff;
+  --lavender-300: #b996f6;
+  --lavender-500: #8f61d8;
+  --violet-900: #261a3d;
+  --ink: #171421;
+  --mint: #97ead2;
+  --gold: #f7d27d;
+  --rose: #ff9fb7;
+  --panel: rgba(255, 255, 255, 0.76);
+  --shadow: 0 24px 70px rgba(58, 38, 93, 0.23);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(151, 234, 210, 0.62), transparent 24rem),
+    radial-gradient(circle at 80% 20%, rgba(247, 210, 125, 0.48), transparent 22rem),
+    linear-gradient(135deg, #fbf8ff 0%, #efe6ff 52%, #f8f3ff 100%);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+.game-shell {
+  width: min(1180px, calc(100vw - 32px));
+  min-height: 100vh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px minmax(340px, 1fr) 280px;
+  gap: 20px;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.score-panel,
+.control-panel {
+  border: 1px solid rgba(143, 97, 216, 0.2);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.score-panel {
+  padding: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--lavender-500);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 26px;
+  color: var(--violet-900);
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 0.92;
+  letter-spacing: 0;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  min-height: 66px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(143, 97, 216, 0.16);
+}
+
+.stat span,
+.control-row label {
+  color: rgba(38, 26, 61, 0.7);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.stat strong {
+  color: var(--violet-900);
+  font-size: 1.35rem;
+}
+
+.board-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 8;
+  min-height: 500px;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  border: 1px solid rgba(143, 97, 216, 0.22);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.34)),
+    linear-gradient(155deg, rgba(217, 196, 255, 0.95), rgba(151, 234, 210, 0.34));
+  box-shadow: var(--shadow);
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.control-panel {
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.control-row {
+  display: grid;
+  gap: 8px;
+}
+
+.input-cluster,
+.segmented,
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+.input-cluster {
+  grid-template-columns: 58px 1fr 58px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid rgba(143, 97, 216, 0.26);
+  border-radius: 8px;
+  padding: 12px 10px;
+  color: var(--violet-900);
+  background: rgba(255, 255, 255, 0.76);
+  font-weight: 800;
+  text-align: center;
+}
+
+.segmented {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.actions {
+  grid-template-columns: 1fr;
+  padding-top: 4px;
+}
+
+button {
+  min-height: 46px;
+  border-radius: 8px;
+  color: var(--violet-900);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(143, 97, 216, 0.22);
+  font-weight: 800;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(58, 38, 93, 0.14);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button.active,
+.primary {
+  color: white;
+  background: linear-gradient(135deg, var(--lavender-500), #6f48bd);
+  border-color: transparent;
+}
+
+.primary {
+  min-height: 56px;
+  font-size: 1rem;
+}
+
+@media (max-width: 920px) {
+  .game-shell {
+    grid-template-columns: 1fr;
+    align-items: start;
+    padding: 16px 0 24px;
+  }
+
+  .score-panel,
+  .control-panel {
+    padding: 16px;
+  }
+
+  .score-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .board-wrap {
+    min-height: auto;
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .game-shell {
+    width: min(100vw - 20px, 1180px);
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    min-height: 56px;
+  }
+}
